@@ -1,0 +1,10 @@
+# data (downloaded by the notebook on first run — do not commit ~87MB)
+*.npz
+
+# python / jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# os
+.DS_Store
