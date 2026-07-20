@@ -3,6 +3,28 @@
 Reproducing and building population **state-space / latent-dynamics** analyses of neural
 recordings from scratch, working toward dynamical-systems models of neural population activity.
 
+## Project at a glance
+
+```mermaid
+flowchart LR
+    D["Neuropixels spikes<br/>Steinmetz 2019"]
+    M1["M1 · PCA<br/>neural state-space trajectories<br/>✓ done"]
+    M2["M2 · Kalman + EM<br/>fitting engine, from scratch<br/>✓ done"]
+    M3["M3 · GPFA + LDS<br/>latent dynamics on real data<br/>▫ planned"]
+    M4["M4 · condition-dependent dynamics<br/>CLDS-style<br/>▫ planned"]
+    G["state-space models of<br/>neural population dynamics"]
+    D --> M1 --> M3 --> M4 --> G
+    M2 --> M3
+    classDef done fill:#0b8b98,stroke:#075c66,color:#ffffff;
+    classDef todo fill:#eef1f8,stroke:#9aa2b1,color:#222222,stroke-dasharray:4 3;
+    class M1,M2 done;
+    class M3,M4 todo;
+```
+
+**Read it left to right:** first describe the *geometry* of population activity (PCA — M1); build the
+*machinery* to fit its *dynamics* from scratch (Kalman + EM — M2); fit real latent dynamics on data
+(GPFA + LDS — M3); then test whether those dynamics change with what the animal sees or chooses (M4).
+
 ![VISp population trajectories](figure_visp_trajectories.png)
 
 *Population activity of 178 primary-visual-cortex (VISp) neurons during a visual-contrast
@@ -34,6 +56,16 @@ milestones model explicitly.
 - [ ] **M3** — Gaussian-Process Factor Analysis + a linear dynamical system fit to real VISp activity
 - [ ] **M4** — condition-dependent dynamics: do the latent dynamics change with an observed covariate
   (stimulus / choice)? — the premise behind recent conditionally-linear state-space models
+
+## Repository structure
+
+```text
+latent-neural-dynamics/
+├── milestone1_visp_pca.ipynb      # M1 · PCA population trajectories (runs top-to-bottom)
+├── figure_visp_trajectories.png   # M1 result figure
+├── requirements.txt               # numpy · scipy · scikit-learn · matplotlib
+└── README.md                      # this file — project blueprint, roadmap, methods
+```
 
 ## About
 
